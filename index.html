@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Q4 Earnings — Reveal.js</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Reveal.js from CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/white.css">
+  <!-- Highlight.js for code highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/default.min.css">
+
+  <style>
+    /* small custom styling */
+    .email { font-size: 0.85rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- Title slide -->
+    <section>
+      <h1>Q4 — Quarterly Earnings Report</h1>
+      <p class="email">Analyst contact: 23f3000319@ds.study.iitm.ac.in</p>
+      <p>Prepared by: Technical Consulting — Finance</p>
+      <aside class="notes">
+        Welcome stakeholders. Briefly outline agenda: high-level results, drivers, risks, outlook.
+      </aside>
+    </section>
+
+    <!-- Markdown slide loaded externally (presentation.md). This ensures at least one slide authored in Markdown -->
+    <section data-markdown="presentation.md"
+             data-separator="^\n---\n"
+             data-charset="utf-8">
+    </section>
+
+    <!-- Slide with fragments (animated bullet reveal) -->
+    <section>
+      <h2>Highlights</h2>
+      <ul>
+        <li class="fragment">Revenue exceeded guidance by 4.2%</li>
+        <li class="fragment">Operating margin expanded by 150 bps</li>
+        <li class="fragment">Net income up 12% YoY</li>
+      </ul>
+      <aside class="notes">
+        Walk through bullets; call out drivers behind margin expansion.
+      </aside>
+    </section>
+
+    <!-- Slide with code sample + syntax highlighting -->
+    <section>
+      <h2>Sample calculation (CAGR)</h2>
+      <pre><code class="language-python">
+# Example: CAGR calculation
+def cagr(begin_value, end_value, years):
+    return (end_value / begin_value) ** (1.0/years) - 1
+
+print(f"CAGR: {cagr(100, 150, 3):.2%}")
+      </code></pre>
+      <aside class="notes">
+        Explain CAGR use for growth rate smoothing; point out assumptions.
+      </aside>
+    </section>
+
+    <!-- Math formula slide (MathJax) -->
+    <section>
+      <h2>Key Financial Formula</h2>
+      <p>
+        Earnings per share (EPS):
+      </p>
+      <p>
+        $$ \text{EPS} = \frac{\text{Net Income} - \text{Preferred Dividends}}{\text{Weighted Average Common Shares}} $$
+      </p>
+      <p>Return on Equity (ROE): $$ \text{ROE} = \frac{\text{Net Income}}{\text{Average Shareholders' Equity}} $$</p>
+      <aside class="notes">
+        Pause here if audience wants derivation or bridge from P&L to EPS.
+      </aside>
+    </section>
+
+    <!-- Slide with code + fragments inside code sample (demonstration only) -->
+    <section>
+      <h2>Quick script: EBITDA margin</h2>
+      <pre><code class="language-javascript">
+// calc ebitda margin
+const ebitda = 1200000;
+const revenue = 5800000;
+console.log('EBITDA margin:', (ebitda / revenue * 100).toFixed(2) + '%'); // fragment below
+      </code></pre>
+      <ul>
+        <li class="fragment">EBITDA margin shows operational profitability</li>
+        <li class="fragment">Compare to peer median</li>
+      </ul>
+      <aside class="notes">
+        Use this to demo live code run or include as downloadable script.
+      </aside>
+    </section>
+
+    <!-- Closing slide -->
+    <section>
+      <h2>Q&A</h2>
+      <p>Contact: 23f3000319@ds.study.iitm.ac.in</p>
+      <aside class="notes">
+        Thank audience and open floor for questions. Keep backup slides ready.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<!-- Reveal.js and plugins -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<!-- MathJax (for LaTeX rendering in slides) -->
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<script>
+  // init Reveal
+  Reveal.initialize({
+    hash: true,
+    plugins: [ RevealMarkdown, RevealHighlight ],
+    // highlight config (Reveal will auto highlight)
+    slideNumber: true,
+    keyboard: true
+  });
+
+  // configure highlight.js (optional)
+  hljs.configure({   });
+
+  // Wait for mathjax to typeset when slides change (small integration)
+  Reveal.on( 'slidechanged', function() {
+    if (window.MathJax) { MathJax.typesetPromise(); }
+  });
+</script>
+
+<!-- Load Markdown and Highlight plugins via CDN after reveal.js (makes RevealMarkdown available) -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/highlight.js"></script>
+
+</body>
+</html>
